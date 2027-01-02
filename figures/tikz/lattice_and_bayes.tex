@@ -1,0 +1,20 @@
+\input{style.tex}
+\begin{document}
+\begin{tikzpicture}
+  \def\W{4.7} \def\G{2.5}
+  \node[head] at (\W/2,.45) {Lattice field}; \node[head] at (\W+\G+\W/2,.45) {Bayesian fit};
+  \foreach \y/\what/\a/\b in {
+    0/unknowns/{all links $U$}/{parameters $\theta$},
+    1/target density/{$p(U)\propto e^{-S(U)}$}/{$p(\theta\mid y)\propto p(y\mid\theta)\,p(\theta)$},
+    2/minus its log/{action $S(U)$}/{$S(\theta)=-\ln\big[p(y\mid\theta)\,p(\theta)\big]$},
+    3/acceptance/{$\min(1,\;e^{-\Delta S})$}/{$\min(1,\;e^{-\Delta S})$},
+    4/checked with/{R-hat, effective sample size}/{R-hat, effective sample size}} {
+    \begin{scope}[yshift=-\y*1.12cm]
+      \fill[panel,rounded corners=4pt] (0,-.9) rectangle (\W,0);
+      \fill[burgundy!9,rounded corners=4pt] (\W+\G,-.9) rectangle (2*\W+\G,0);
+      \node at (\W/2,-.45) {\a}; \node at (\W+\G+\W/2,-.45) {\b};
+      \node[note] at (\W+\G/2,-.25) {\what};
+      \draw[{Stealth[length=5pt]}-{Stealth[length=5pt]},grey,line width=.8pt] (\W+.15,-.55)--(\W+\G-.15,-.55);
+    \end{scope} }
+\end{tikzpicture}
+\end{document}

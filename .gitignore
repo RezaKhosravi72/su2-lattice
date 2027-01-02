@@ -1,0 +1,6 @@
+su2
+test_su2
+*.o
+*.dat
+__pycache__/
+.DS_Store

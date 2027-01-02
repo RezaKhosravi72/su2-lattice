@@ -1,0 +1,24 @@
+\input{style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.35cm,y=1.35cm]
+  \node[head,anchor=west] at (-.35,3.75) {Links that can change at the same time};
+  \foreach \i in {0,...,4} \draw[faint] (\i,-.3)--(\i,3.3);
+  \foreach \j in {0,...,3} \draw[faint] (-.3,\j)--(4.9,\j);
+  % the staples of one of the links
+  \fill[burgundy!10] (1,0) rectangle (2,2);
+  \draw[burgundy,line width=1.6pt] (2,1)--(2,2)--(1,2)--(1,1) (2,1)--(2,0)--(1,0)--(1,1);
+  % links to the right, on the even sites
+  \foreach \i/\j in {0/0,2/0,1/1,3/1,0/2,2/2,1/3,3/3} \draw[link=blue] (\i,\j)--(\i+1,\j);
+  \draw[link=burgundy,line width=3pt] (1,1)--(2,1);
+  \foreach \i in {0,...,4} \foreach \j in {0,...,3} {
+    \pgfmathtruncatemacro{\p}{mod(\i+\j,2)}
+    \ifnum\p=0 \node[circle,fill=navy,inner sep=3pt] at (\i,\j) {}; \else \node[circle,draw=navy,fill=white,line width=1pt,inner sep=2.6pt] at (\i,\j) {}; \fi }
+  \begin{scope}[shift={(-.1,-.85)}]
+    \node[circle,fill=navy,inner sep=3pt] at (.1,0) {}; \node[anchor=west] at (.25,0) {even site};
+    \node[circle,draw=navy,fill=white,line width=1pt,inner sep=2.6pt] at (2.1,0) {}; \node[anchor=west] at (2.25,0) {odd site};
+    \draw[link=blue] (0,-.45)--(.75,-.45); \node[anchor=west] at (.9,-.45) {updated together: one direction, even sites};
+    \draw[link=burgundy,line width=3pt] (0,-.9)--(.75,-.9); \node[anchor=west] at (.9,-.9) {one of these links};
+    \draw[burgundy,line width=1.6pt] (0,-1.35)--(.75,-1.35); \node[anchor=west] at (.9,-1.35) {its staples: none of the blue links is in them};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

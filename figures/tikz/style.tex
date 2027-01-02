@@ -1,0 +1,25 @@
+% Common style of the schematics. Build all of them: figures/tikz/build.sh (needs tectonic and pdftoppm)
+\documentclass[border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\definecolor{navy}{HTML}{0B3156}
+\definecolor{blue}{HTML}{1F5FA8}
+\definecolor{burgundy}{HTML}{8C2341}
+\definecolor{amber}{HTML}{D99A1C}
+\definecolor{panel}{HTML}{EAF0F7}
+\definecolor{ink}{HTML}{1F2430}
+\definecolor{grey}{HTML}{78808C}
+\color{ink}
+\tikzset{
+  every node/.style={font=\small},
+  head/.style={font=\normalsize\bfseries,text=navy},
+  note/.style={font=\small,text=grey,align=center},
+  site/.style={circle,fill=ink,inner sep=1.7pt},
+  faint/.style={draw=grey!45,line width=.7pt},
+  link/.style={line width=2.2pt,line cap=round,draw=#1,
+               postaction={decorate,decoration={markings,mark=at position .6 with {\arrow{Stealth[length=8pt,width=7pt]}}}}},
+  link/.default=ink,
+}

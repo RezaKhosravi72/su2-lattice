@@ -1,0 +1,36 @@
+\input{style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.75cm,y=1.75cm]
+  % 1. one link and one plaquette
+  \begin{scope}
+    \node[head,anchor=west] at (-.35,2.62) {A link and a plaquette};
+    \foreach \i in {0,1,2} { \draw[faint] (\i,-.25)--(\i,2.25); \draw[faint] (-.25,\i)--(2.25,\i); }
+    \fill[blue!12] (0,0) rectangle (1,1);
+    \draw[link=blue] (0,0)--(1,0); \draw[link=blue] (1,0)--(1,1); \draw[link=blue] (1,1)--(0,1); \draw[link=blue] (0,1)--(0,0);
+    \draw[link=burgundy] (1,2)--(2,2);
+    \foreach \i in {0,1,2} \foreach \j in {0,1,2} \node[site] at (\i,\j) {};
+    \node[text=burgundy] at (1.5,2.24) {one link $U$};
+    \node at (.5,-.24) {$U_1$}; \node at (1.24,.5) {$U_2$}; \node at (.5,1.22) {$U_3^\dagger$}; \node at (-.24,.5) {$U_4^\dagger$};
+    \node[text=blue] at (.5,.5) {$U_\square$};
+  \end{scope}
+  % 2. the staples of one link
+  \begin{scope}[xshift=6.6cm]
+    \node[head,anchor=west] at (-.35,2.62) {The staples of one link};
+    \foreach \i in {0,1,2} { \draw[faint] (\i,-.25)--(\i,2.25); \draw[faint] (-.25,\i)--(2.25,\i); }
+    \fill[blue!12] (.5,0) rectangle (1.5,2);
+    \begin{scope}[shift={(.5,0)}]
+      \fill[white] (-.9,-.3) rectangle (1.95,2.3);
+      \foreach \j in {0,1,2} \draw[faint] (-.75,\j)--(1.75,\j);
+      \foreach \i in {0,1} \draw[faint] (\i,-.25)--(\i,2.25);
+      \fill[blue!12] (0,1) rectangle (1,2); \fill[amber!14] (0,0) rectangle (1,1);
+      \draw[link=blue] (1,1)--(1,2); \draw[link=blue] (1,2)--(0,2); \draw[link=blue] (0,2)--(0,1);
+      \draw[link=amber] (1,1)--(1,0); \draw[link=amber] (1,0)--(0,0); \draw[link=amber] (0,0)--(0,1);
+      \draw[link=burgundy,line width=3pt] (0,1)--(1,1);
+      \foreach \i in {0,1} \foreach \j in {0,1,2} \node[site] at (\i,\j) {};
+      \node[text=blue] at (.5,1.5) {staple 1}; \node[text=amber!75!black] at (.5,.42) {staple 2};
+      \node[text=burgundy,anchor=west] at (1.08,1.13) {$U$};
+    \end{scope}
+    \node[note,anchor=north,text width=5.4cm] at (1,-.36) {In four dimensions a link has 6 staples,\\[1pt] 2 in each of the 3 other directions.\\[1pt] Their sum is $A$.};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

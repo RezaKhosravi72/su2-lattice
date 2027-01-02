@@ -1,0 +1,40 @@
+\input{style.tex}
+\begin{document}
+\begin{tikzpicture}[x=1.2cm,y=1.2cm]
+  \foreach \k/\name in {0/Metropolis,1/heatbath,2/overrelaxation} {
+    \begin{scope}[xshift=\k*4.15cm]
+      \node[head] at (0,1.68) {\name};
+      % the weight exp(beta k a0) grows towards the top
+      \foreach \a in {0,2,...,358} { \pgfmathsetmacro{\w}{100*exp(1.6*(cos(\a)-1))}
+        \draw[amber!\w!panel,line width=6pt] ({sin(\a-1.3)},{cos(\a-1.3)})--({sin(\a+1.3)},{cos(\a+1.3)}); }
+      \draw[grey,densely dashed,line width=.8pt] (0,-1.3)--(0,1.32);
+    \end{scope} }
+  % Metropolis: a small rotation
+  \begin{scope}
+    \coordinate (o) at ({sin(100)},{cos(100)}); \coordinate (n) at ({sin(72)},{cos(72)});
+    \draw[-{Stealth[length=7pt]},line width=1.6pt,burgundy] ({.8*sin(100)},{.8*cos(100)}) arc[start angle=-10,end angle=18,radius=.8*1.2cm];
+    \node[circle,fill=ink,inner sep=2.8pt] at (o) {}; \node[circle,fill=burgundy,inner sep=2.8pt] at (n) {};
+    \node[anchor=west] at ($(o)+(.1,-.06)$) {old}; \node[anchor=west,text=burgundy] at ($(n)+(.08,.1)$) {proposal};
+    \node[note,text width=4cm] at (0,-1.78) {small random rotation,\\ then accept or reject};
+  \end{scope}
+  % heatbath: a fresh draw
+  \begin{scope}[xshift=4.15cm]
+    \coordinate (o) at ({sin(100)},{cos(100)}); \coordinate (n) at ({sin(-28)},{cos(-28)});
+    \node[circle,fill=ink,inner sep=2.8pt] at (o) {}; \node[circle,fill=burgundy,inner sep=2.8pt] at (n) {};
+    \foreach \a in {-75,-50,-12,8,22,41,66} \node[circle,fill=grey!70,inner sep=1.4pt] at ({.8*sin(\a)},{.8*cos(\a)}) {};
+    \node[anchor=west] at ($(o)+(.1,-.06)$) {old}; \node[anchor=east,text=burgundy] at ($(n)+(-.12,.08)$) {new};
+    \node[note,text width=4cm] at (0,-1.78) {new draw from the exact\\ conditional distribution};
+  \end{scope}
+  % overrelaxation: the mirror image
+  \begin{scope}[xshift=8.3cm]
+    \coordinate (o) at ({sin(100)},{cos(100)}); \coordinate (n) at ({sin(-100)},{cos(-100)});
+    \draw[-{Stealth[length=7pt]},line width=1.6pt,burgundy] ($(o)+(-.14,0)$)--($(n)+(.14,0)$);
+    \node[circle,fill=ink,inner sep=2.8pt] at (o) {}; \node[circle,fill=burgundy,inner sep=2.8pt] at (n) {};
+    \node[anchor=west] at ($(o)+(.1,-.06)$) {old}; \node[anchor=east,text=burgundy] at ($(n)+(-.1,-.06)$) {new};
+    \node[note,text width=4cm] at (0,-1.78) {mirror image: same height,\\ same action, always kept};
+  \end{scope}
+  % the height
+  \draw[-{Stealth[length=6pt]},line width=1pt,grey] (-1.6,-1.1)--(-1.6,1.2);
+  \node[note,rotate=90] at (-1.85,0) {height $a_0$};
+\end{tikzpicture}
+\end{document}
